@@ -5,6 +5,8 @@ Meeting notes:
   * Nicholas working on Calo + track datasets
   * Aaron working on close-by pion samples
   * Albert working on learning resolution
+  * Sylvia working on updating 'no classification results': include also pi- now
+    * 
 * August 14 meeting
   * Presentation from Sylvia on 'classification skip' regression
     * Regression with EM Prob + energy already is able to do very well
