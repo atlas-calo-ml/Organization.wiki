@@ -1,6 +1,10 @@
 Welcome to the Organization wiki! Here we can organize information on the atlas-calo-ml project.
 
 Meeting notes:
+* August 31 meeting
+  * Nicholas working on Calo + track datasets
+  * Aaron working on close-by pion samples
+  * Albert working on learning resolution
 * August 14 meeting
   * Presentation from Sylvia on 'classification skip' regression
     * Regression with EM Prob + energy already is able to do very well
