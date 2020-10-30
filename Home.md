@@ -1,54 +1,188 @@
 Welcome to the Organization wiki! Here we can organize information on the atlas-calo-ml project.
 
 Meeting notes:
-* October 5 meeting: https://indico.cern.ch/event/962685/
-  * Intro:
-    * Job ad for TRIUMF posted: send those you think would be interested to apply!
-    * Ben: should we do a hackathon to get started on Pflow? *yes*
-      * Order one-month or so from now?
-  * Albert: learning pion resolutions
-    * Can use modified "genearlized absolute loss function" to learn quantiles: 86% and 14% allow for the 68% IQR to be measured
-    * The learned quantiles do seem to perform as expected!
-    * There's an unusual subset of events, that 'cross' quantiles
-      * But a low enough fraction that this isn't too much of a problem?
-    * David: what does it mean to learn a resolution per particle?
-      * Albert: we're essentially learning an 'uncertainty' per particle
-      * Ben: The average is also an 'average quanitty' over the training set
-      * Discussion on what it means to understand the resolution per particle
-    * Piyush: Do you train separate networks each time?
-      * Yes
-    * Piyush: What if you just calculate the IQR by hand? 
-        * Get a resolution per particle, using the full cluster information: could do this 'by hand' but only in smpler cases
-    * Aaron: What does this actually tell us?
-      * Given a particular image, what is the *resolution* (not error) on that
-      * It's not an uncertainty: it's a resolution
-    * David; the jet resolution depends on the ensemble you used to measure it
-      * Same thing here: but we have a  very precise statement, because we're using the image as input
-    * David: s5: why aysmmetric?
-      * Albert: going back to s3: these inputs do look to be aysmmetric on s3, so the network itself is learning something funny
-    * Wojtek: take denominator to be the 'directional' element of the IQR (depending on the over or undershoot)
-    * Wojtek: can we have one network to train all three?
-      * Ben: we can make 'q' random (uniformly sampled), then you can learn all the quantiles at once, but this is very tricky to do in practice
-    * Max: what will we use this for?
-      * Pflow: decide what to subtract
-      * Wojtek: build a likelihood for a full jet
-  * Piyush: 
-    * Learning about out of cluster and dead material
-    * Using decision trees
-    * Can do a pretty good job of predicting the out of cluster energy!
-    * Some weird peak structures though?
-    * Dead material predictions are way better
-    * Also tests of using 'cheating' variables vs just more reasonable inputs
-    * Feature importance also studied
-    * Isolation variable not in the ntuples right now: should be added ACTION
-    * Will also add pre-sampler
-    * David: first features all seem to be energies? That's surprising that they're all so important, naively should be redundant?
-      * Some decision trees had restricted variables?
+
+<details><summary> October 28, 2020 </summary>
+<p>
+
+### ML4Pions, October 28 2020
+
+Agenda: https://indico.cern.ch/event/969219/
+
+#### Intro
+
+* Albert reported in JetDef: https://indico.cern.ch/event/907045/
+    * Suggested to check the 'crossing' IQR images one by one to see if they're pathological? 
+    * Ben: let's make sure to store all these results: should go in next publication
+* Aaron made some images with presampler, and more moments: cool! 
+    * Added presampler and fixed some bugs in the handling of the phi coordinate in the images. Any low-level comparisons between these and previous runs would be useful
+    * user.angerami.428002.single_piminus_logE0p2to2000.e7279_s3411_r11281.v01-24-g0f4cdca_OutputStream/
+    * user.angerami.428001.single_piplus_logE0p2to2000.e7279_s3411_r1128.v01-24-g0f4cdca_OutputStream/
+    * user.angerami.428000.single_pi0_logE0p2to2000.e7279_s3411_r11281.v01-24-g0f4cdca_OutputStream/
+
+
+#### Albert 
+
+* 1x1 convolutions: can this gives us 'pure' depth information that is useful?
+* Answer: seems to be yes! Can get AUCs of 0.98 with just 1x1 convolutions
+    * Also optimize some architecture choices here
+    * Also optimize which sets of layers to include
+        * EMB1 seems to be the most useful: always included in search
+        * EMB0 and 2 layers also important
+        * Tile2 also seems important
+* Does it help in combinaiton with existing CNN network?
+    * Not so much ;(
+    * Seems like existing network has already learned similar levels of depth information
+        * or at least, the depth the 1x1 has learned
+* Ben: what about 3x3? Or 3D cons? Could give it a try while we are exploring
+* Wojtek: Take individual clusters where the architecture gets it right, and compare to the 1x1 getting it wrong: what is up in those images?
+* Jonathan: graph neural network? deep sets? 
+    * Ben agrees
+    * Put each cell in the 'real' position (could be relevant)
+    * But this is no longer 'transitionally invariant', so need more stats in training? 
+    * Somethign to put on the list!
+    * simple code sample for a basic deepset model here: https://gitlab.cern.ch/jshlomi/GNN_Onnx_Example/-/blob/master/share/model.py
+    * example code for training with variable size input here: https://github.com/hadarser/SetToGraphPaper
+* Sanmay: question on the rescaling: what level of detail?
+    * Scaling only takes into account volume
+
+#### Max and Aaron
+* Forward geometry is hard! 
+* Aaron figured out how to 'upscale' various endcap detectors to get the 'right' geometry to match our images
+* But we could also use existing "tower" infrastructure in ATLAS to do this, it seems
+* Continue with towers for now, fall back to manual method?
+* Aaron: use differnet towers per layer, to get the full granularity per layer
+* Sanmay: use upscaling in the NN? 
+    * Haven't tried this yet: has seemed like expert knowledge (energy conservation, detector geometry expertise, etc.) is as good? but just intuition-- could be worth trying!
+
+
+</p>
+
+</details>
+
+<details><summary> October 19, 2020 </summary>
+<p>
+
+### ML4Pions, October 19 2020
+
+Agenda: https://indico.cern.ch/event/967235/
+
+#### Nicholas: Update on Dataset Pipeline, Including Tracking
+
+* MLTree can give both tracking information and calorimeter images
+* But Tracking appears in a different tree: inconvenient :|
+* Nicholas developed mltree2array_tracks.py
+    * Matching between clusters and tracks just done by run/event number, and currently doing first
+        * Feedback requested on some points
+        * Mark: did you apply track selections? number of hits, etc.
+            * Haven't done this-- probably explains the high track numbers
+            * Standard Tracking Recommendations should be looked up
+            * Athena Example (you can also use m_trackSelectorTool, provided by tracking CP, in your ntuple algorithm):
+            * https://acode-browser1.usatlas.bnl.gov/lxr/source/athena/Reconstruction/eflowRec/src/PFTrackSelector.cxx#0105
+        * If no tracks: what should things be?
+            * -999?
+        * Max: probably ok to go with single track for now
+            * Perfect is the enemy of good
+            * Will want to go back later and add more tracks later
+            * Mark: Also need to keep in mind that multiple clusters will have the same track sometimes
+                * For single pions: almost always 1, sometimes 0, rarely 2, rarely rarely 3
+        * David: outputs include eta/phi in each layer?
+        * Aaron: average energy expected lost?
+            * For down the line?
+        * Track pT/eta/phi available: *should also add the eta/phi in each layer?* asap
+        * Ben: also covariance information
+        * Marumi: depends on pion/electron, should double check
+        * Jonathan: truth matching? don't have much of this yet
+        * Marumi: really critical to have truth energy per particle for the future
+        * Mark: re truth matching athena has a tool that adds truth energies to CaloClusters (but we may in fact instead want to output per cell in the cluster?)
+            * https://acode-browser1.usatlas.bnl.gov/lxr/source/athena/Calorimeter/CaloCalibHitRec/src/CaloCalibClusterDecoratorAlgorithm.cxx
+
+#### Sanmay
+
+* Max: did you try to see where each network is better?
+    * Sanmay: yes, graph and deep sets a bit more stable in e.g. energy
+* Mark: does this rely on track to cluster matching?
+    * Not explicitly in the training, can be done generally
+* Mark: in ATLAS we turn off PFlow in dense environments, and let "TCC" take over the splitting
+    * Would be interesting to see how that algorithm would work
+    * Marumi/David: TCC and UFO would be great
+
+### Collaborating
+
+* Sounds great!
+* Max to:
+    * Make egroup
+    * send out code
+    * send out existing samples
+* Sanmay to:
+    * Send out code
+* Will need to add per cell information in outputs: should be doable fairly easily, first place to collaborate
+    * Then start playing with models and discussing results :D
+* Revisit meeting time (at least one of them?)
+
+</p>
+
+</details>
+
+<details><summary> October 5, 2020 </summary>
+<p>
+
+* Agenda: https://indico.cern.ch/event/962685/
+* Intro:
+  * Job ad for TRIUMF posted: send those you think would be interested to apply!
+  * Ben: should we do a hackathon to get started on Pflow? *yes*
+    * Order one-month or so from now?
+* Albert: learning pion resolutions
+  * Can use modified "genearlized absolute loss function" to learn quantiles: 86% and 14% allow for the 68% IQR to be measured
+  * The learned quantiles do seem to perform as expected!
+  * There's an unusual subset of events, that 'cross' quantiles
+    * But a low enough fraction that this isn't too much of a problem?
+  * David: what does it mean to learn a resolution per particle?
+    * Albert: we're essentially learning an 'uncertainty' per particle
+    * Ben: The average is also an 'average quanitty' over the training set
+    * Discussion on what it means to understand the resolution per particle
+  * Piyush: Do you train separate networks each time?
+    * Yes
+  * Piyush: What if you just calculate the IQR by hand? 
+    * Get a resolution per particle, using the full cluster information: could do this 'by hand' but only in smpler cases
+  * Aaron: What does this actually tell us?
+    * Given a particular image, what is the *resolution* (not error) on that
+    * It's not an uncertainty: it's a resolution
+  * David; the jet resolution depends on the ensemble you used to measure it
+    * Same thing here: but we have a  very precise statement, because we're using the image as input
+  * David: s5: why aysmmetric?
+    * Albert: going back to s3: these inputs do look to be aysmmetric on s3, so the network itself is learning something funny
+  * Wojtek: take denominator to be the 'directional' element of the IQR (depending on the over or undershoot)
+  * Wojtek: can we have one network to train all three?
+    * Ben: we can make 'q' random (uniformly sampled), then you can learn all the quantiles at once, but this is very tricky to do in practice
+  * Max: what will we use this for?
+    * Pflow: decide what to subtract
+    * Wojtek: build a likelihood for a full jet
+* Piyush: 
+  * Learning about out of cluster and dead material
+  * Using decision trees
+  * Can do a pretty good job of predicting the out of cluster energy!
+  * Some weird peak structures though?
+  * Dead material predictions are way better
+  * Also tests of using 'cheating' variables vs just more reasonable inputs
+  * Feature importance also studied
+  * Isolation variable not in the ntuples right now: should be added ACTION
+  * Will also add pre-sampler
+  * David: first features all seem to be energies? That's surprising that they're all so important, naively should be redundant?
+    * Some decision trees had restricted variables?
       * Cluster eng tot used: just as a proxy for our outputs from NNs
-    * Aaron: train in a variety of topologies?
+  * Aaron: train in a variety of topologies?
       * Makes sense! Out of cluster is kind of trivial in this context
-    * Max: comparison to LC OOC and DM calculations?
-* August 31 meeting https://indico.cern.ch/event/950537/ 
+  * Max: comparison to LC OOC and DM calculations?
+
+</p>
+
+</details>
+
+<details><summary> August 31, 2020 </summary>
+<p>
+
+* Agenda: https://indico.cern.ch/event/950537/ 
   * Nicholas working on Calo + track datasets
   * Aaron working on close-by pion samples
   * Albert working on learning resolution
@@ -58,7 +192,17 @@ Meeting notes:
     * Ben: Perhaps not a problem, would have to be careful to get 'physical' composition, but could also try something like numerical inversion
     * Ben: Could try simultaneous regression + classification with combined loss function?
       * Piyush: Could also have just two outputs, two different loss's, should work this way too
-* August 14 meeting
+
+</p>
+
+</details>
+
+
+<details><summary> August 14, 2020 </summary>
+<p>
+
+
+* Agenda: 
   * Presentation from Sylvia on 'classification skip' regression
     * Regression with EM Prob + energy already is able to do very well
     * Regression with all images + eta + energy does super well without any classification
@@ -73,6 +217,11 @@ Meeting notes:
       * Scales may have been removed for run3 because they are not thread safe...
       * Shallow copy may be the right solution for LC, could be what we do as well
       * Could be done in FlowElement as well: https://gitlab.cern.ch/atlas-particleflow-software/athena/-/blob/mhodgkin_newPFlowEDM/Reconstruction/eflowRec/src/PFLCNeutralFlowElementCreatorAlgorithm.cxx as example
+
+</p>
+
+</details>
+
 * [May 15](https://docs.google.com/document/d/1gOBe3U8whyTY0wHbZMhxmyDZLMqUZ8jM6tO-AqbmR5Y/edit)
 * [May 8](https://docs.google.com/document/d/1__9DOsRiYrJPh0Wr-1hhdXZWJQt0w1NRuKRN7KyRTdA/edit#heading=h.q3zug3i2lvjq)
 * [May 1](https://docs.google.com/document/d/1vq6vhouL7VT3eEEz7QsncqtbFrjDBI4VIaMmp1VcVTo/edit)
