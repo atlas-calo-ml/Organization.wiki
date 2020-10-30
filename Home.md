@@ -1,6 +1,20 @@
+# ATLAS ML Inputs Wiki
+
 Welcome to the Organization wiki! Here we can organize information on the atlas-calo-ml project.
 
-Meeting notes:
+## Datasets:
+
+Latest version from Aaron, including pre-sampler and phi bug fix:
+
+`user.angerami.428002.single_piminus_logE0p2to2000.e7279_s3411_r11281.v01-24-g0f4cdca_OutputStream/`
+`user.angerami.428001.single_piplus_logE0p2to2000.e7279_s3411_r1128.v01-24-g0f4cdca_OutputStream/`
+`user.angerami.428000.single_pi0_logE0p2to2000.e7279_s3411_r11281.v01-24-g0f4cdca_OutputStream/`
+
+Older version used for publication:
+
+`/eos/user/m/mswiatlo/images/v7` (let me know if you need access to this directory)
+
+## Meeting notes:
 
 <details><summary> October 28, 2020 </summary>
 <p>
