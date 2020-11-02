@@ -16,6 +16,46 @@ Older version used for publication:
 
 ## Meeting notes:
 
+<details><summary> November 2, 2020 </summary>
+<p>
+
+### Dhanush
+   
+* Apply the ML-based calibration/classification to calo clusters, PFlow objects, etc. in Athena
+    * Ultimately explore 'batching' to make GPU use more efficient
+* Planning on using ONNX runtime
+    * This has been implemented already into Athena and AnalysisBase
+    * Converting keras models to ONNX, but there is some problem with keras models with custom activiation
+        * Going Keras -> TensorFlow -> ONNX does seem to work
+* Aiming for validation comparisons of the implementation inside Athena, to the existing inference outside of ATLAS
+* Wojtek: does the athena package support batching over event boundaries?
+    * Currently, the example package does not: but the goal is to extend it so that it can go over multiple events
+    * Aaron: There will be some engineering required for this, so goal is to learn how to do this
+        * Ben: batching across the event may not be necessary, as we have large number of clusters per event already
+    * Mark: Is it possible to get clusters from two events at once?
+        * Indeed, not possible right now
+        * But probably Ben's point is the relevant one...
+    * Wojtek: calculate throughput, etc. to get a motivation for larger batching? This may be sufficient
+        * How many clusters per second infered, as a function of batch size?
+* Sanmay: what stage where this be implemented?
+    * Has to be at ESD -> later
+
+### Roundtable
+
+#### Jan
+
+* Starting with the cluster trees, indexed by cluster
+* Jan writing a script to regroup things by event number
+* Can be used to remake jets!
+* Million topocsluters in 15 minutes
+* Aaron will figure out where the jet samples are, so Jan can use those
+    * Add truth jets to the trees?
+    * Aaron: event tree already has the truth jets
+
+</p>
+
+</details>
+
 <details><summary> October 28, 2020 </summary>
 <p>
 
