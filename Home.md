@@ -16,6 +16,54 @@ Older version used for publication:
 
 ## Meeting notes:
 
+<details><summary> November 9, 2020 </summary>
+<p>
+
+### Albert: larger convolutions, and 3D convolutions
+
+* Larger convolutions: not so helpful: 2x2 (or even 1x1) seems to be maximizing performance (at least in terms of AUC)
+* Also now tried out the 3D convolution technique: also seems pretty similar in performance
+* Ben: very interesting-- could be saturated, but maybe we don't have enough data to take advantage of the structure?
+    * One structure: AUC vs nsamples. Should be a quick check.
+* Wojtek: what upscale?
+    * Not at full EMB1 scale: Laura is working on this
+    * Generator is working, but other leaks?
+* David: are the channels connected when doing the 2D convolutions?
+    * There should be information in the 3D convolution approach... How is the 2D approach done?
+    * Convolution moves through 2D space, across all channels (and then summed); vs through 3D space
+    * Punchline: Both can learn "shower depth", which is part of the convolution in the 3D case and is in the summing across layers in the 2D case.  In both cases, the dense network at the end links the layers and the information is connected via back prop.
+    * 3D shower profile better matched by 2D case? Weight sharing is different
+    * NB: just linking adjacent layers in the 3D case (since filter size is 2 in the longitudinal direction)
+* More ideas? 
+    * Ben: can we reduce parameters in the network? 3D conv should be "smaller", more weight sharing. Could remove dense layers, could do "more with less"
+    * Wojtek: full granularity, coordinate with Laura
+    * Aaron/Max: 3x2x2 convolutions?
+    * Aaron: should we be padding? Especially in the first layer?
+
+### Max: trigger
+
+* Ben: not doing topo-clustering right?
+* Eric: Global actually gets all cells: could do more
+* SC: do we have a baseline LUT for calibration? Eric: people are pretty convinced NN is simpler/smaller, but yeah, everything is in flux
+* Sanmay: two step process discussion. Then discussion about classes-- do we want more for electron and photon? Could be useful-- need to see if it's helpful
+* Mark: interested, also interested in the EF level, and PFlow and so on
+* Alison: topoclusters as inputs, so centroids aren't in the middle: could you scale/use mapping to link information between layers? (more related to Albert's talk)
+* Aaron: How do we trust this in the trigger? how difficult to update?
+    * Liza: changing a LUT is easy between runs, but do you want to change between runs?
+    * Eric: The hope is that a stripped down NN like this can be incorporated to a single network, it could be /more/ efficient
+        * Doesn't have to be perfect! Already can gain a lot iwth first order
+* Wojtek: what are the plans for CPU/GPU streaming? 
+    * SC: still too early to say. Have to decide what's the coprocessor. We could decide to have a GPU per CPU, or dedicated GPU farms, etc... still need to iterate and decide.
+    * Definitely makes sense to have both levels of ML, need to build on L0's strengths.
+    * HLT might be more flexible: still have some time to adapt
+* Mark: Fast portable inference workshop coming up at FastML workshop (https://indico.cern.ch/event/924283/)
+    * Dec 3 parallel session
+* SC: CMS seems a little ahead on this: need to do more :)
+    
+</p>
+
+</details>
+
 <details><summary> November 2, 2020 </summary>
 <p>
 
