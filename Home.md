@@ -16,6 +16,54 @@ Older version used for publication:
 
 ## Meeting notes:
 
+<details><summary> November 16, 2020 </summary>
+<p>
+
+### Nicholas, update on tracking with clusters
+
+* Goal: make the tracking information available! 
+    * Change the data pipeline to include some level of 'matched tracks'
+    * Example script to output numpy arrays of matched clusters and tracks
+    * Ready to run on grid and produce central datasets
+    * Currently: choose track closest to cluster in DR, in cases of overlap
+* Ben: 
+    * pT/eta/phi are at the origin, right? --> Yes
+        * Also including the global eta/phi, at each layer
+    * Track selection? Laura: 9 silicon hits, pT cut, will double check (more in line with tight primary)
+        * PT > 500 MeV, 9 silicon hits, no missing pixel hits
+        * Action: still double check with Mark
+* Sanmay:
+    * question on compiling: email the list is best (Max and Albert working on small tweaks to README recently)
+* Wojtek: 
+    * do we have local information on the centroid per layer?
+        * Could calculate this ourselves?
+    * Could we include some quality variables for offline analysis?
+        * Chi2, nHits, nSi, TRT extrapolation info...?
+        * d0 and z0 might be good?
+        * Covariance matrix at each layer?
+            * For later (along with track/cluster assocation, would be main longer-term improvements)
+            * Could also include eloss, or eloss per layer? (idea from aaron)
+
+### Piyush, on out of cluster and dead material 
+
+* Using decision trees for ooc and dead material
+    * Detailed feature set analysis
+* Using new datasets, slightly new training
+    * Wrap around in phi fixed, but other problems could ahve been introduced...
+* Weird features in dataset: strange?
+* Interesting to see that DeadMaterial and OOC are actually... decent??
+    * Aaron: NCells seems to be helpful, at least in some cases (not uniformly in pi0 vs pi+)
+        * David: nCells as proxy for density? Maybe remove nCells, see if density ranks up?
+    * Aaron: out of cluster prediction for pi0-- this is the worst. See multiple maxima in the output distribution-- weird. Cluster splitting? True calib out also has a second maximum...
+        * Wojtek: Maybe conversions? Is there a truth handle for this? ACTION
+            * Isolate events and understand?
+        * Follow up with Peter/Sven?
+
+</p>
+
+</details>
+
+
 <details><summary> November 9, 2020 </summary>
 <p>
 
