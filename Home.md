@@ -4,17 +4,52 @@ Welcome to the Organization wiki! Here we can organize information on the atlas-
 
 ## Datasets:
 
-Latest version from Aaron, including pre-sampler and phi bug fix:
+Latest version from Max and Nicholas, including pre-sampler and phi bug fix and tracks and jets:
 
-`user.angerami.428002.single_piminus_logE0p2to2000.e7279_s3411_r11281.v01-24-g0f4cdca_OutputStream/`
-`user.angerami.428001.single_piplus_logE0p2to2000.e7279_s3411_r1128.v01-24-g0f4cdca_OutputStream/`
-`user.angerami.428000.single_pi0_logE0p2to2000.e7279_s3411_r11281.v01-24-g0f4cdca_OutputStream/`
+`user.mswiatlo.428000.ParticleGun_single_pi0_logE0p2to2000.images_v10_wTrack_wJets_v01-36-g99e8a7a_OutputStream/`
+`user.mswiatlo.428001.ParticleGun_single_piplus_logE0p2to2000.images_v10_wTrack_wJets_v01-36-g99e8a7a_OutputStream/`
+`user.mswiatlo.428002.ParticleGun_single_piminus_logE0p2to2000.images_v10_wTrack_wJets_v01-36-g99e8a7a_OutputStream/`
 
 Older version used for publication:
 
-`/eos/user/m/mswiatlo/images/v7` (let me know if you need access to this directory)
+`/eos/user/m/mswiatlo/images/v10_wJets_wTrack` (let me know if you need access to this directory-- everyone on the email list should be able to see it)
 
 ## Meeting notes:
+
+<details><summary> December 7, 2020 </summary>
+<p>
+
+###  Jan
+
+* Retraining the network, then going to apply things for jets
+* Currently having problems with ML application, but also replicating original EM jets
+* Ben: is the energy a spike at 0, or just a small value?
+    * Need to double check
+* Jan + Aaron: may be a problem with truth jet pT, may want to update this
+* Wojtek: could recompute the 4-vector using ML calibration?
+    * Could use a deltaR matching or something
+* Max: probably some discrepancy coming from pT cut on EM jets
+
+### Nicholas
+
+* Added lots of nice developments for tracking: v1 dataset with tracks launched!
+    * Huge thanks to Nicholas! 
+* Wojtek: TRT high threshold? Pixel dE/dx? Charge?
+    * V2 should contain these
+    * Ben to provide some pseudocode
+* Max: jobs actually finished! can store this on EOS and rucio
+
+### Round table
+
+* Max: Interest from tau CP: storing now cells in xAOD from reconstructed taus. Can hopefully use Dhanush's Athena framework to calibrate/classify.
+    * Ben: what flitering? will need to be careful.
+    * Aaron: what data structure? Max: think it's just a cellcontainer. Dhanush's code "should just work"
+    * Aaron: truth info? Max: think no :( 
+        * Our formats will still be useful/necessary for this...
+
+</p>
+
+</details>
 
 <details><summary> November 16, 2020 </summary>
 <p>
