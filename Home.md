@@ -16,6 +16,42 @@ Older version used for publication:
 
 ## Meeting notes:
 
+<details><summary> December 14, 2020 </summary>
+<p>
+
+### Albert
+
+* What happens when we change the noise threshold, which is a 5 MeV cut in the cell energy?
+    * Can try a few different energies, and also remove (or keep) the negative energy (we remove by default)
+* Did some validation: indeed see differences from the various different settings in the images we produce
+* But the result is pretty consistent: the noise threshold doesn't impact the performance of the networks
+* Piyush: any reason to stop at 10 MeV: try higher? Looks to be increasing (very small though)
+* Could increase the cut significantly, remove low energy clusters-- simplify for trigger?
+    * Could also study performance binned in energy
+    * COuld also study a cut that's a 'fraction of energy' instead of hard cut
+* Aaron: maybe not unexpected-- right now, this is defined by the 420 clustering
+    * Should understand the rational of the '0'
+        * Difference between classification and regression
+        * How does the energy regression work ?
+
+### Piyush
+
+* Aaron made some new data, better treatment of the eta/phi bug at edges, and including the presampler
+    * Slightly higher IQR at low end, slightly reduced at high end (high end is more significant)
+    * Weird banding effect in 2D energy plots: need to understand what those are
+* QuadDense vs TriDense: using presampler or no. Seems like small improvement to regerssion at low energy
+* Max: presampler might have a bigger imapct w/ the presampler?
+* Aaron: could be useful for dead material?
+* Max: don't worry too much about 100 MeV, but the banding is still weird and should be understood
+    * Can look at average images in that area
+* Piyush: important to see the improvement at the high end energy
+    * Comparing to LC would be great: we were only comparable there before
+
+</p>
+
+</details>
+
+
 <details><summary> December 7, 2020 </summary>
 <p>
 
