@@ -16,6 +16,78 @@ Older version used for publication:
 
 ## Meeting notes:
 
+<details><summary> January 18, 2021 </summary>
+<p>
+
+### Dhanush
+
+* Working on conversion of TF models to onnx and importing into Athena
+* Some initial issues in converting to onnx because of TensorFlow version issues
+    * However, this was sorted out
+* Implementation of data-handling code: some differences in the C++ for Athena compared to usual TF python code
+* Implementation in Athena seems solid now with the DenseNet model: nice! Both Median and IQR
+* Next steps:
+    * Documentation on experience, guidelines for future users
+    * Figure out optimal input of calorimeter images: right now is one pion at a time
+    * Importing from ESDs
+    * Optimal batching, etc. 
+* Ben: Is it possible to compare shower by shower? See if you get the same answer
+    * Yes, should be
+* Max: IQR is a bit off at the high end?
+    * Double check those are working
+* Questions from Dhanush:
+    * Where to present? Where to document?
+        * Document for now on GitHub wiki? Easy to port elsewhere
+        * Where to present? Get in touch with Mark to check
+    * Present in AML soon? Sure, why not
+
+
+### Albert
+
+* Remove cells with energy cuts: how does the classifier and regression do?
+* Classifier degrades, regression degrades
+* Ben: high energy cut on regression-- how is it so ok? 
+    * Check images and check resolution
+* Russell: kicks up on the right hand for the 2 GeV-- any understanding?
+    * Max: thinks it is a training artificat
+
+### Jan
+
+* Using our calibrations on jets
+    * Last time: was getting hugely wrong energies. way too low.
+* A number of fixes: 4-vector math handled better, scalers used consistently, etc.
+* Looks a little better, but still not Great
+* NB: energy distributions between single pions and jet samples are *very* different
+    * Need to lower training energy cut from single pions, that's one important change
+* Does isolation have an impact on performance?
+    * Hard to tell, but doesn't look like it
+* But what about reweighting-- does correcting to the training dataset, or in the other way, help?
+    * Energies are a little better, but not 100% still
+* Next steps: lower energy cut for sure
+    * Other datasets: train on jets?
+        * But that's hard to label...
+        * Could train classifiers without labels!
+            * Use unsupervised learning!
+* Ben: probably do want to make a dataset of clusters that have labels in the normal way
+    * May need some work to find the real origin/matching/etc.
+        * Jan did already try matching via pion truth record (via the nearest pions)
+            * Didn't work very well: bad at classification
+            * Ben: focus on the ones with clear, 'golden mode' matches
+    * Self-supervised learning: super hot right now
+    * Ben will make some technical suggestions offline
+        * This can be particularly helpful for non-ideal clusters
+* Aaron: is there a fundamental problem in the *images* being different?
+    * Aaron brought this up as a dataset problem before
+    * That's probably the biggest difference
+    * Training sample has fewer cells with energy in them
+        * *Really have to track this down now*
+        * Could also use Aaron's 2-particle samples
+
+</p>
+
+</details>
+
+
 <details><summary> December 14, 2020 </summary>
 <p>
 
