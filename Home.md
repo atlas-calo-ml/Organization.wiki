@@ -23,6 +23,7 @@ Older version used for publication:
 
 * https://arxiv.org/pdf/2101.08578.pdf interesting paper
 * TauCP is interested: quick discussion with Bertrand, tauCP convener. Could be done in r22 using cells in xAODs that exist. Nice!
+    * They're interested in both classifying and energy calibrations. Great! Should collaborate!
 
 ### Dewen: Quick Report on Dead Material
 
