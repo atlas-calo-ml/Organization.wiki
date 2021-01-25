@@ -16,6 +16,26 @@ Older version used for publication:
 
 ## Meeting notes:
 
+<details><summary> January 25, 2021 </summary>
+<p>
+
+### Intro
+
+* https://arxiv.org/pdf/2101.08578.pdf interesting paper
+* TauCP is interested: quick discussion with Bertrand, tauCP convener. Could be done in r22 using cells in xAODs that exist. Nice!
+
+### Dewen: Quick Report on Dead Material
+
+* Training models for regression including reco dead material correction (the correction from LC)
+* Probably a better idea to not include the LC result: directly regress to the dead material energy
+    * This could be an interesting comparision however
+* Max will send variables to target
+* Goal: compare true dead material, LC dead material, and regressed dead material
+
+</p>
+
+</details>
+
 <details><summary> January 18, 2021 </summary>
 <p>
 
