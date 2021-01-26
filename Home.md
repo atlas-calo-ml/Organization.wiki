@@ -10,7 +10,7 @@ Latest version from Max and Nicholas, including pre-sampler and phi bug fix and 
 `user.mswiatlo.428001.ParticleGun_single_piplus_logE0p2to2000.images_v10_wTrack_wJets_v01-36-g99e8a7a_OutputStream/`
 `user.mswiatlo.428002.ParticleGun_single_piminus_logE0p2to2000.images_v10_wTrack_wJets_v01-36-g99e8a7a_OutputStream/`
 
-Older version used for publication:
+And on EOS:
 
 `/eos/user/m/mswiatlo/images/v10_wJets_wTrack` (let me know if you need access to this directory-- everyone on the email list should be able to see it)
 
