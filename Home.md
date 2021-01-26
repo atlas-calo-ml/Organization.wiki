@@ -14,6 +14,8 @@ And on EOS:
 
 `/eos/user/m/mswiatlo/images/v10_wJets_wTrack` (let me know if you need access to this directory-- everyone on the email list should be able to see it)
 
+The older version used for the publication was the v7 images located in the same directory.
+
 ## Meeting notes:
 
 <details><summary> January 25, 2021 </summary>
