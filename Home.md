@@ -18,6 +18,29 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> February 8, 2021 </summary>
+<p>
+
+* Discussion on formats, especially heading to the forward region
+  * Aaron: great summary of benefits of Athena from CellNavigation
+  * Proposal: make 2 trees, one with energy/CellID, 2nd tree has CellID info with eta/phi/size/etc.
+  * Ben/Jonathan: Should add *relative shift* information to images as well
+* Discusion on checking in taus:
+  * R22-- this is where cells exist in xAOD, need to check this out
+  * could use existing Z->tau ESD?
+  * Liverpool-- interest in Athena collaboration?
+    * Trying out models, etc., plugging things into Athena, etc.
+    * Talk from Dhanush will be in core software ~this week (not last week like I thought)
+      * Christina to check in taus? Nicholas also interested
+* Next steps for Pflow discussion
+  * Sanmay: can use Pflow's cluster/track association
+  * Aaron: for truth energy per cell: could be helpful to engage Peter/Sven to get the truth energy per cell, it's a bit complicated to do this
+    * Mark did this! Can help!
+
+</p>
+
+</details>
+
 <details><summary> January 25, 2021 </summary>
 <p>
 
