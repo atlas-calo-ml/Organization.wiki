@@ -18,6 +18,58 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> February 15, 2021 </summary>
+<p> 
+
+### Intro
+
+* Max: new meeting time: 6 PM. Unfortunately need to still alternate (need to work with Australian time zone). Alternating time will be 9 or 10 PM, will confirm ASAP and send agenda. Thank you for being flexible to allow for better collaboration across the globe! <3
+
+### Aaron: Update on Software (Truth cells, etc.)
+
+* New 'graph data structure' seems to be working!
+* Truth information is much more granular: available at cell level now
+* cellID is a hash for a cell location, can be looked up in a separate 'meta' tree
+    * Noise in cells is also available!! Cool
+* Flag for old clusterImage format as well
+* All this code ready in branch-- will hold off on merging while final decisions on some bugfixes comes in
+* Sample output file is already available, and ROOT macro for understanding this should be available
+* Some problems observed when debugging this: overlapping cells sometimes not handled perfectly
+    * Maybe easiest to abandon the 'old' format, and just make a macro to make images from the cells output in the graph format?
+* Other questions: in the longer term, truth is our target: need to make some decisions on how to associate this truth information
+    * "which truth particle created these hits" is a question Athena can help us answer
+* We don't have PV's here-- if there's a truth vertex spread, probably could want to have truth vertex information to correct for this?
+* Also validated new overlapping particle samples: things look good in general! DigiNoise looks correct, etc.
+    * Some cool effects with hadronic showers 'early in detector' being reconstructed as multiple clusters: very neat
+* Ben: question on the truth matching. Aaron describes PFlow's tools for this-- convenient functions for finding what truth particles are interacting
+* Ben: what exactly should our regression target be? Given these fun hadronic showers on s8?
+    * This is going to be important to consider
+    * Early showers we should be able to identify
+    * Aaron: also some situations with a large number of tracks: even earlier showers? But not correlated in number of clusters... OPEN QUESTION. Max: could be a weird low energy pion shower? Doesn't get to calo?
+* Discussion:
+    * Don't worry about the bug in the old format. Use the new format. Can also make 'symmetric' images better?
+    * keep all the varities of truth or no? 
+        * Ask Peter and Mark for opinions: Ben thinks to sum it and just go with that.
+        * Max suggests to see if the size is manageable... might still be ok.
+    * Aaron: no cuts in cells. Currently comparable to noise. Apply 5 MeV cut from Albert's studies? Can add the optino to have the cut.
+* Jan: what about labeling in the overlapping samples?
+    * Truth links?
+    * Based on the samples?
+        * Label them as "multi particle samples"
+            * Could be labeled by fractions, classification without labels, etc.
+        * Labeling individual clusters is really hard... hmm....
+    * Come up with a proposed labeling for now?
+        * Less ambiguous in sinlge particle...
+        * Can cross-check single particle 'sample' labeling with the proposed barcode labeling?
+        * Particle links might be sorted by energy... taking the first would be a first method
+        * Could label those as 'bad' or 'ambiguous' somehow if there are doubts
+        * Ultimatley we don't care too much about the label, so maybe this is ok... just a better way of training...
+        * Some people may want more PID information for physics if available, and if this was high quality
+</p>
+
+</details>
+
+
 <details><summary> February 8, 2021 </summary>
 <p>
 
