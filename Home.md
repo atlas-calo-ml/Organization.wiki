@@ -2,6 +2,10 @@
 
 Welcome to the Organization wiki! Here we can organize information on the atlas-calo-ml project.
 
+## New Dataset Format:
+
+Aaron has just introduced a new format for our datasets, described in [these slides](https://indico.cern.ch/event/1008572/contributions/4234929/attachments/2190374/3701899/angerami_ML4Pions_2_15_21.pdf). There is a test file here: `/eos/user/a/angerami/ML4Pions/CellGeoExample` which everyone should have access to. *Please give feedback!*
+
 ## Datasets:
 
 Latest version from Max and Nicholas, including pre-sampler and phi bug fix and tracks and jets:
