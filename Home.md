@@ -22,6 +22,96 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> February 22, 2021 </summary>
+<p>
+
+# Minutes February 22, 2021
+
+### Intro
+
+* Dataset production ongoing-- thanks Aaron!
+
+### Albert: Noise Threshold update
+
+* Last time: classifier was losing information with the noise threshold, but regression didn't look like it was losing much-- what's up with that?
+* Sanity check: blank images completely
+    * Classifier: 0 input
+    * regression-- decent at 1-2 GeV, quite bad below
+        * 'swoop' shape, seen by others
+* Dedicated check: seems like things make sense
+    * blank images are still information, when other images are not blank
+* 5 MeV still seems like a decent baseline
+
+### Albert: bug in binned images from previous studies
+
+* Directionality bug in previous images
+* The conclusions we drew are still correct, but some differences do exist
+    * Will discuss with subconveners and other convener on whether to update PUB
+
+### Nicholas: cluster+track software
+
+* Matching trees with cluster/tracks is very slow it turns out
+* Test samples available
+* Better to merge trees in creation step already?
+    * Aaron was going to do this: definitely proceed
+* Jan suggests "TTreeIndex" for fast lookups in Trees for sorting/matching
+
+### Aaron: treemaker software
+
+* Update on treemaker: combine the cluster and event trees
+* Also can keep track of which particles contributed how much energy to each cell
+    * Thaaat's cool
+* Removed some things like the 'duplicates' branches-- were these useful?
+    * Joakim confirms can be removed
+* Is the track calo extension used?
+    * Yes-- for PFlow super critical!
+    * Need to generalize to other layers however beyond barrel
+* How many particle links to keep? 3 like PFlow?
+    * David: more if wanted for HL-LHC
+    * Keep it configurable for now?
+    * Thing to check: how is truth handled in 21.9 samples? Eric brings up truth pileup is possible but crashes
+    * Aaron: DigiTruth is also available for pileup samples
+* Sometimes `cluster_hitsTruthE` values are too low-- why?
+* G4 Particles in truth list? 
+    * Check with Mark
+
+### Jan: Regression inputs, and ResNET
+
+* Logarithms have weird properties for small inputs
+    * Can limit precision for low energy particles, which are very important for us
+    * Piecewise function seems to work well
+    * Good comparison of various options
+    * Tested using Densenet, 20 epochs
+        * Max: may want to double check with 'DNN all' model? Or is that what you were using?
+        * Indeed: just using DNN. May want to double check # of epochs-- converged?
+* Some methods lead to overflows: have to be careful when exponentiating results
+* Albert: why is linear better than log?
+    * Some discussion on this: spacing is better, less compression of information
+* Wanted to implement ResNet: one of these big classic models
+    * Classification looking good, but perhaps overtraining
+* Implemented fast rebinning: use integrals to re-normalize images after using TF's fast rebinning functions
+* Diagram of current setup: currently using energy and eta concatanated at the end
+    * Performance is not super great
+    * Noticeable offset in Epred/ETrue
+        * Could be not trained long enough?
+        * Wojtek: could also require larger dataset: 100k can get overtrained
+            * Monitor validation loss within the epoch (not just once per epoch)
+            * Is the scaling done online?
+                * yes: slower, but better with memory
+            * Is tile included?
+                * Yes
+* May want to change the structure of layers: mix energy into the image
+* Piyush: wasn't actually using full DenseNet, used 'densenet-like' to be simpler
+    * Much smaller number of parameters
+    * Could be simpler to do it that way
+* Piyush: which ResNet model? 
+    * ResNet 50: relatively large implementation
+* Wojtek: could do augmentation online?
+    * Flip horizontally/vertically to get 'free' additional data
+
+</p>
+</details>
+
 <details><summary> February 15, 2021 </summary>
 <p> 
 
