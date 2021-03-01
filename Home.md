@@ -24,6 +24,35 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> March 1, 2021 </summary>
+<p> 
+
+# Minutes March 1, 2021
+
+### Round table
+
+* Samples from aaron being tested by Ming and Albert
+* Close by samples done!
+    * Should run on this with the new code
+* Should we merge the latest changes and go for it?
+    * Aaron needs a couple more days to finalize the last batch, then we merge and launch
+* Max will poke Haifeng to get fixed single particles
+* Sanmay: request to join github, max does so
+    * And gives others ownership
+* Jan: working on cyclic learning rate to help resnet, which seems to get stuck in local minima
+    * Max: try lowering learning rate as well? Did help, but still working through
+* Dewen: working with dead material. Presampler should help for some types of dead material; some other dead material corrections have parameterizations related to last EM layer and first tile layer. OK to use this? 
+    * Sure: might be 'double using' but shouldn't be double counting energy, as long as training targets are different
+* Piyush: trying out graphs, not too great a result yet, but exciting
+    * Could you present distance metrics next week? Yes, will show
+    * ParticleNet model was used; Sanmay used a variation of that
+        * Also dynamic graphics were used, and Piyush is trying as well
+* Next week: aim for a discussion on spaces and distance metrics, how to represetn data in the graphs, etc.
+    * Albert, Ming, Piyush, Sanmay for discussion?
+
+</p>
+</details>
+
 <details><summary> February 22, 2021 </summary>
 <p>
 
