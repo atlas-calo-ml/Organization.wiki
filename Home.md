@@ -4,7 +4,18 @@ Welcome to the Organization wiki! Here we can organize information on the atlas-
 
 ## New Dataset Format:
 
-Aaron has just introduced a new format for our datasets, described in [these slides](https://indico.cern.ch/event/1008572/contributions/4234929/attachments/2190374/3701899/angerami_ML4Pions_2_15_21.pdf). There is a test file here: `/eos/user/a/angerami/ML4Pions/CellGeoExample` which everyone should have access to. *Please give feedback!*
+Aaron has just introduced a new format for our datasets, described in [these slides](https://indico.cern.ch/event/1008572/contributions/4234929/attachments/2190374/3701899/angerami_ML4Pions_2_15_21.pdf). 
+
+Full samples are available for the new nearby particles using this format! On the grid, these are:
+
+```
+user.angerami.mc16_13TeV.900147.PG_singleDelta_logE5to2000.e8312_e7400_s3170_r12383.v01-45-gaa27bcb_OutputStream
+user.angerami.mc16_13TeV.900148.PG_singlerho_logE5to2000.e8312_e7400_s3170_r12383.v01-45-gaa27bcb_OutputStream/
+```
+
+and they're on EOS at `/eos/user/a/angerami/ML4Pions/MLTreeData`. The production of new single pions with proper noise implementation should be available soon. 
+
+There is a test file here: `/eos/user/a/angerami/ML4Pions/CellGeoExample` using the old single pions. *Please give feedback!*
 
 _***NEW***_ Another new test file is at `/eos/user/a/angerami/ML4Pions/SingleTree` This uses a 'single tree' structure that makes track/calo matching much faster, following feedback from Nicholas. *Please give feedback!*
 
