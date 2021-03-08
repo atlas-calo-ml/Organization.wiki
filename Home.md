@@ -35,6 +35,22 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> March 8, 2021 </summary>
+<p> 
+
+* We will have a discussion next week about the space of things to study for graph nets, focusing in particular on the graph construction.  Aaron now has the functionality implemented to save the nearest neighbors. 
+
+* Piyush showed some slides (to be posted on indico) with a first look at ParicleNet (EdgeConv) applied to the data.  To be discussed more next week.
+
+### Round table
+
+* Albert talked about the timing for converting the graph structure back into images.  It currently takes a long time (many hours for 17 events!).  We talked about using the akward arrays directly instead of first converting to Pandas/Numpy (which may be slower because there are arrays of uproot types whereas it is naturally serialized in akward).  There was some discussion about if we should add in information from the geometry tree to the hit ID, but Aaron pointed out that if the dictionary is done efficiently, then this should be no faster than storing the information from the geometry tree.
+
+* Dhanush mentioned that he is pausing to see how the graph structures work because it could be much easier on the ATHENA side (e.g. if the graph construction is part of the model, then we don't need to do a lot of data manipulation before running inference).
+
+</p>
+</details>
+
 <details><summary> March 1, 2021 </summary>
 <p> 
 
