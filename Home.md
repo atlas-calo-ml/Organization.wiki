@@ -21,7 +21,8 @@ _***NEW***_ Another new test file is at `/eos/user/a/angerami/ML4Pions/SingleTre
 
 Sample calo geometry tree extended to include neighbour information.
 `/eos/user/a/angerami/ML4Pions/MLTreeData/CellGeo.neighbours.root`
-new branches cell_geo_next* and cell_geo_previous* for Phi, Eta, Samp, SubDet and SuperCalo. Values are the index in the cell tree corresponding to the neighbour. e.g. cell_geo_eta[cell_geo_nextInEta[10]] is the eta value of cell adjacent to the 10th cell. Following the convention in athena, next and previous correspond to adjacent cells that are farther/nearer from the origin. Thus for eta values that are positive, the eta of the nextInEta neighbour will be larger, while for eta values that are negative the nextInEta neighbour will be smaller (although larger in absolute value). 
+
+new branches `cell_geo_next*` and `cell_geo_previous*` for `Phi`, `Eta`, `Samp`, `SubDet` and `SuperCalo`. Values are the index in the cell tree corresponding to the neighbour. e.g. `cell_geo_eta[cell_geo_nextInEta[10]]` is the eta value of cell adjacent to the 10th cell. Following the convention in athena, next and previous correspond to adjacent cells that are farther/nearer from the origin. Thus for eta values that are positive, the eta of the `nextInEta` neighbour will be larger, while for eta values that are negative the `nextInEta` neighbour will be smaller (although larger in absolute value). 
 
 
 ## Datasets:
