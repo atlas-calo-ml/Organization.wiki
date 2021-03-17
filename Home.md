@@ -13,7 +13,14 @@ user.angerami.mc16_13TeV.900147.PG_singleDelta_logE5to2000.e8312_e7400_s3170_r12
 user.angerami.mc16_13TeV.900148.PG_singlerho_logE5to2000.e8312_e7400_s3170_r12383.v01-45-gaa27bcb_OutputStream/
 ```
 
-and they're on EOS at `/eos/user/a/angerami/ML4Pions/MLTreeData`. The production of new single pions with proper noise implementation should be available soon. 
+Single particles are also ready!
+
+```
+user.angerami.mc16_13TeV.900246.PG_singlepi0_logE0p2to2000.e8312_e7400_s3170_r12383.v01-45-gaa27bcb_OutputStream/
+user.angerami.mc16_13TeV.900247.PG_singlepion_logE0p2to2000.e8312_e7400_s3170_r12383.v01-45-gaa27bcb_OutputStream/
+```
+
+All samples are on EOS at `/eos/user/a/angerami/ML4Pions/MLTreeData`. 
 
 There is a test file here: `/eos/user/a/angerami/ML4Pions/CellGeoExample` using the old single pions. *Please give feedback!*
 
