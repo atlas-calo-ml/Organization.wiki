@@ -41,6 +41,70 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> March 15, 2021 </summary>
+<p>
+
+# Minutes March 15, 2021
+
+### Introduction
+
+* Aaron's single particle request finished: thanks!!!
+    * Aaron will launch ntuples
+* Aaron is placing some documentation on 'neighbors' and representation in the roundtable: check there for more info
+
+### Graph NN Discussion
+
+* So far, we've considered images
+* Can also consider data as other things: point clouds
+    * Points can have no relationship to others: point clouds like deep sets, etc.
+    * Graphs could encode 'neighbor' relationships: neighbors in a grid are listed
+        * Even more complicated, could have 'distance' between cells (geometric or otherwise?) encoded
+    * Q: what about edges between layers?
+    * Could also consider different type of blocks, and what you want to learn: could try to learn geometry first, then other things later
+        * s4 in ben's slides are a useful graphical explanation
+        * Aaron adds some points in a similar way: lot of different configurations are possible!
+* Sanmay: some practical attempts at graph construction
+    * kNN and fixed Radius Algorithms investigated
+    * Made some event displays-- code from Jonathan? Nice!
+    * kNN looks neat: we see connections only in layers, not between layers-- need more neighbors (k=10) to start to get some connections
+        * Ben: what distance? Sanmay: physical, using the x/y/z location
+        * But the very dense cells of the ECal mena you don't see connections between layers there
+    * fixed radius also seems a bit problematic in some places
+    * Nice comparison of fixedR and kNN
+        * fixedR has huge redundancy in edges; kNN is sparser (but this depends on settings?)
+    * All code on github, thanks!
+    * Plans: also can do dynamic edge determination
+    * Max: scales are very different! need to be careful with fixed R
+        * Learnable radius parameter?
+* Ben: we could re-define 'closeness' as well; is x/y/z the right unit? or x/y/lambda ? x/y/layer
+* Sanmay: good idea on the node features Ben included
+    * could we get 3D info for tracks (not just eta/phi/layer). How best to do this?
+* David: philosophical question; what constraints do we impose, what do we let it learn?
+    * Sanmay: Impose constraints via loss function (lagrange multipliers, etc. on loss function). Or if not imposed, try to understand what is learned
+* Russell: once you get to large fixed radius, missing connections at inner layer-- can you elaborate?
+    * First layer trying to connect to 3, because of the R=1 surface it is using; really it should have been connected to something shorter. Dynamic would be better. 
+* Max: let's keep a list of who is playing with what, and remember who did what
+
+### Classification CNN Update, Jan
+
+* Trained with the old data, but nice new results
+* lots of comparisons of different options
+* RESNet doing well, CNN_all doing well as well
+    * EMB1 DNN also pretty great
+* Also can plot learnable parameters vs performance (AUC)
+    * simpleCombine with resnet has even more parameters, does even better
+        * CNN does well for few parameters
+* Max: need to bin these in energy
+    * Tile will have much more impact at higher energies: try a cut at 10/20 GeV to see 
+    * Jan: CNNs may not be the right thing for the Tile, though
+* Current method Jan is using for interpolation (bilinear interpolation) may not be very physical; need to adjust?
+
+
+
+</p>
+
+</details>
+
 <details><summary> March 8, 2021 </summary>
 <p> 
 
