@@ -2,7 +2,7 @@
 
 Welcome to the Organization wiki! Here we can organize information on the atlas-calo-ml project.
 
-## New Dataset Format:
+## New Dataset Format, and New Samples:
 
 Aaron has just introduced a new format for our datasets, described in [these slides](https://indico.cern.ch/event/1008572/contributions/4234929/attachments/2190374/3701899/angerami_ML4Pions_2_15_21.pdf). 
 
@@ -32,9 +32,9 @@ Sample calo geometry tree extended to include neighbour information.
 new branches `cell_geo_next*` and `cell_geo_previous*` for `Phi`, `Eta`, `Samp`, `SubDet` and `SuperCalo`. Values are the index in the cell tree corresponding to the neighbour. e.g. `cell_geo_eta[cell_geo_nextInEta[10]]` is the eta value of cell adjacent to the 10th cell. Following the convention in athena, next and previous correspond to adjacent cells that are farther/nearer from the origin. Thus for eta values that are positive, the eta of the `nextInEta` neighbour will be larger, while for eta values that are negative the `nextInEta` neighbour will be smaller (although larger in absolute value). 
 
 
-## Datasets:
+## OLD Datasets:
 
-Latest version from Max and Nicholas, including pre-sampler and phi bug fix and tracks and jets:
+Old version from Max and Nicholas, including pre-sampler and phi bug fix and tracks and jets:
 
 `user.mswiatlo.428000.ParticleGun_single_pi0_logE0p2to2000.images_v10_wTrack_wJets_v01-36-g99e8a7a_OutputStream/`
 `user.mswiatlo.428001.ParticleGun_single_piplus_logE0p2to2000.images_v10_wTrack_wJets_v01-36-g99e8a7a_OutputStream/`
