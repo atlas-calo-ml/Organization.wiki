@@ -48,6 +48,53 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> March 22, 2021 </summary>
+<p>
+
+# Minutes March 22, 2021
+
+### Introduction
+
+* New organization wiki available: https://github.com/atlas-calo-ml/Organization/wiki/Ongoing-and-Past-Work 
+    * Please list your work here! 
+* Aaron and Sanmay: new repos for graphs, or use old repos and add?
+    * Max: if you have a repo already, can import it, no problem
+        * Small preference to consolidate in one place, for the sake of utilities
+        * (May want to separate utilities into a separate git package so the 'common' development is easily accessible regardless of repo)
+
+### Albert: Making images from the 'graph' inputs
+
+* Graph inputs are just cell lists: if we want to run our 'old' CNNs we have to convert back to images
+* Write a 'binning' image algorithm that transforms a cell list into an image (array) just like it used to be
+    * Should be 'plug and play' with old networks!
+* Quick look at average images: they look pretty-- general trends look very similar!
+    * Max: which bin is set to center? EMB1 not peaked in 0,0?
+        * Could just depend on the algorithm performance chosen?
+        * Double check with Joakim implementation
+    * Aaron: old code had some 'aliasing' issues as well-- so this could be normal? Something to consider
+    * Aaron: is DeltaEta calculated with respect to cluster Eta, or cell's Eta? 
+        * It is cluster Eta/phi
+        * Aaron: we took the *cell* that was the center, then calculated DEta and DPhi wrt that
+            * Albert: can check
+* Matthew: also working on something similar; great!
+    * Let's merge these! 
+    * Matthew's images: https://hep.ph.liv.ac.uk/~msullivan/TauCP/images/
+* Next plans:
+    * Verify bit more
+    * Make available in ml_utils
+    * Check the old CNN performance
+
+### Miscellaneous
+
+* Sanmay: plan for jet sample?
+    * Jan already looking into this; bad results so far, we think due to noise settings
+    * Will followup offline
+
+
+</p>
+
+</details>
+
 <details><summary> March 15, 2021 </summary>
 <p>
 
