@@ -48,6 +48,46 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> March 29, 2021 </summary>
+<p>
+
+# Minutes March 29, 2021
+
+### Introduction
+
+* Albert merged his "create images from graph inputs" code-- thanks Albert!
+    * Jan to merge this into his code: may need to update later
+    * Action for Mattew S and Albert: compare approaches and 'centering'
+* Need to get jet samples processed: may need to fetch them from tape first
+    * Action item for Aaron/Max
+* Reminder: x/y/z for tracks?
+    * Could actually use the track extrapolator to interact with *cells* directly-- could be useful! Expected energy lost could be included as well
+        * Aaron has some test samples with this, Sanmay can take a quick look
+        * Sanmay can take a look at the event displays for example
+    * Sanmay: around 30% of the events have 0 clusters-- do we understand why?
+        * Aaron: In the past, we had an eta cut... don't know why now though. 
+        * Max: make truth particle plots for events that fail
+
+### An update on graphs, Sanmay
+
+* Starting with kNN graph topology-- simple, has fewer reduncies than 'fixed'
+    * Also include many 'features' from each cluster, copy to each node
+    * Use this as an input to a 'dynamic graph model': learn a representation of the space
+    * Then learn the truth energy from that, with just MLP
+    * Basic performance does seem to work!
+        * Some tail on the right side; too high predicted energy
+    * Implemented three structurally independent models, testing them now
+* Max: high tail on s7 is not crazy; probably a result of under-training and low energy bias in sample. bin in energy?
+* Piyush: How are you pooling the nodes together on s5?
+    * Mean-pool: make a single nude with wthese tagged features
+    * Why max/mean of the s4 Graph construction?
+        * Many tested in previous paper, this was effective
+* Sanmay: current implementation in PyTorch
+    * Piyush: some additional questions on implementation-- can provide more details
+
+</p>
+</details>
+
 <details><summary> March 22, 2021 </summary>
 <p>
 
