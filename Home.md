@@ -48,6 +48,43 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> April 12, 2021 </summary>
+<p>
+
+### Introduction
+
+* Max: Albert and Jan working on converting graph format to images. This is really slow. 
+    * Matt: Yeah, that's what I've seen as well :(
+    * Probably will need to consider pre-processing steps in the future
+* Max: Nicholas will be giving a talk at ML workshop tomorrow-- will send out slides later
+
+### Mixture Density Networks (Saransh, Aditya, Alexander)
+
+* Using TensorFlow implementation of MDN-- seems to work pretty well! Nice!
+    * Max: Slightly reduced performance at very low energy-- may need hyperparameter tuning? Optimization of starting parameters? Learning rate, etc.? Initialization of sigma especially?
+* Ben: compare resolution measured to real resolution?
+    * They already have plots of the IQR for example
+    * Should make residual/pull plots, etc.
+
+### Graph Updates (Sanmay)
+
+* Alternative graph model: static graph, use NNs to train Q/K/V tensors per node
+    * then pass messages using these tensors
+    * Initial performance possible-- looks decent without any optimization, so something is happening
+* Next steps: interpretability, phase space investigation, optimization, etc.
+    * Could also do things like combine the MDN + Graph to learn resolutions, even in the graph context
+* Everything updated on GitHub-- thanks!
+* Max: was this in the paper?
+    * Similar things, this multi-head attention is more sophisticated
+
+### Round-table
+
+* Sanmay: status of jet sampels?
+    * This is on Max-- need to update
+
+</p>
+</details>
+
 <details><summary> March 29, 2021 </summary>
 <p>
 
