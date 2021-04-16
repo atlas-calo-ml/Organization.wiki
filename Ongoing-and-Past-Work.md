@@ -3,9 +3,14 @@
 
 | Idea | Person | Result? | Link
 | ---  | ---    | ---     | --- 
-| Conversion script for new format to images | Albert |   | 
+| Conversion script for new format to images | Albert and Jan and Matthew S |   | 
 | Testing ResNet with full granularity | Jan | Similar to simple CNN| | 
+| Testing best CNN with full granularity | Laura | ? | |
 | Event displays | Jonathan | | 
-| Graphs: idea 1 | | | 
-| Graphs: idea 2 | | |
-| Graphs: idea 3 | | |
+| Graphs: kNN | Sanmay | | 
+| Graphs: complicated tensors | Sanmay | |
+| Graphs: simple geometric | Sanmay| |
+| Testing performance with jets | Jan | Need pions with noise, ongoing | 
+| Testing performance with taus | Christina | | 
+| Learning resolutions with quantile learning | Albert | Works! | |
+| Learning resolutions with MDN | UW team | |
