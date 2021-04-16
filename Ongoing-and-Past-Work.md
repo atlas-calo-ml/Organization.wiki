@@ -14,3 +14,6 @@
 | Testing performance with taus | Christina | | 
 | Learning resolutions with quantile learning | Albert | Works! | |
 | Learning resolutions with MDN | UW team | |
+| Absolute x/y location of tracks? | ? | | 
+| Dead material and OOC | Piyush and Dewen | | 
+| Baseline classifier and regression | Max and Piyush | | 
