@@ -12,6 +12,8 @@
 | Graphs: simple geometric | Sanmay| |
 | Testing performance with jets | Jan | Need pions with noise, ongoing | 
 | Testing performance with taus | Christina | | 
+| Testing performance with rho and delta samples | Albert | ongoing | |
+| Studying overlapping particle properties in rho and delta | Albert | ongoing | | 
 | Learning resolutions with quantile learning | Albert | Works! | |
 | Learning resolutions with MDN | UW team | |
 | Absolute x/y location of tracks? | ? | | 
