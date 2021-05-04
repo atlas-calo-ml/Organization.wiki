@@ -22,9 +22,19 @@ user.angerami.mc16_13TeV.900247.PG_singlepion_logE0p2to2000.e8312_e7400_s3170_r1
 
 All samples are on EOS at `/eos/user/a/angerami/ML4Pions/MLTreeData`. 
 
-There is a test file here: `/eos/user/a/angerami/ML4Pions/CellGeoExample` using the old single pions. *Please give feedback!*
+Jet samples are also ready!
 
-_***NEW***_ Another new test file is at `/eos/user/a/angerami/ML4Pions/SingleTree` This uses a 'single tree' structure that makes track/calo matching much faster, following feedback from Nicholas. *Please give feedback!*
+```
+user.mswiatlo:user.mswiatlo.361021.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ1W.recon.ESD.e3569_s3170_r10788_v01-45_OutputStream
+user.mswiatlo:user.mswiatlo.361024.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ4W.recon.ESD.e3668_e5984_s3170_r10788_v01-45_OutputStream
+user.mswiatlo:user.mswiatlo.361025.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ5W.recon.ESD.e3668_e5984_s3170_r10788_v01-45_OutputStream
+user.mswiatlo:user.mswiatlo.361026.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ6W.recon.ESD.e3569_e5984_s3170_r10788_v01-45_OutputStream
+user.mswiatlo:user.mswiatlo.361027.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ7W.recon.ESD.e3668_e5984_s3170_r10788_v01-45_OutputStream
+user.mswiatlo:user.mswiatlo.361028.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ8W.recon.ESD.e3569_e5984_s3170_r10788_v01-45_OutputStream
+user.mswiatlo:user.mswiatlo.361029.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ9W.recon.ESD.e3569_e5984_s3170_r10788_v01-45_OutputStream
+```
+
+These are not on EOS yet (will be soon)
 
 Sample calo geometry tree extended to include neighbour information.
 `/eos/user/a/angerami/ML4Pions/MLTreeData/CellGeo.neighbours.root`
