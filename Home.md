@@ -58,6 +58,99 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> May 3, 2021 </summary>
+<p>
+
+# Minutes May 3, 2021
+
+### Introduction
+
+* Max: jet datasets are finished, will post coordinates on grid (some problems downloading to EOS as they're a little large)
+    * Also looked at tracks- information should be usable (need to do matching, etc.)
+
+### Al: update on images
+
+* Graph datasets look 'more concentrated' compared to the older dataset
+    * EMB1 in the 'new' image set has a slightly different shape
+    * This is a bit concerning: could be a centering mismatch?
+    * Max: We would have expected these things to be wider if anything, with the calo noise being turned on
+        * Should we run the new samples through the old code?
+        * Max: Yes, should compare. Max can launch samples, pass to Al for comparison
+    * Ben: absolute scale is a bit different: 8% vs 2% in the old one?
+        * Al: wouldn't put too much stock into it, as energy binning isn't enforced carefully in new plot
+    * Max: eta cut? 
+        * Al: not applied
+        * Max: need to apply 0.7 to keep it apples to apples: "concentration" could be coming from the image binning being enforced, but calo granularity getting much coarser
+    * 
+
+### Sanmay: update on graphs
+
+* Two models of graphs being studied; interesting results!
+* Both show good performance at high energy
+* INteresting comparison of performance: we should do this in other contexts more often
+    * Ratio of how 'in agreement' the models are
+    * Big disagreements at low energy-- expected to be difficult!
+    * Max: Look at log plots?
+
+</p>
+</details>
+
+<details><summary> April 26, 2021 </summary>
+<p>
+
+# Minutes April 26, 2021
+
+### Introduction
+
+* Max: dijet samples nearly produced! Will anounce when ready
+
+### Christina: First steps towards ML4Pions4Taus
+
+* Modified old 'image based' ML4Tree to get tau information and matching for samples, etc.
+* Lots of trickiness with cluster formats and so on, but making good progress to retrieve tau information
+* Ben and Max: nice job! Hard to get through all these technical details
+* Ben: NB, calibration only applies |eta| to < 0.7
+    * Will double check
+* Questions from Christina:
+    * We feed in 'six images per cluster'
+        * Maybe makes the most sense to start with 1p0n-- should be identical to what we're doing
+    * Vertex correction-- does this affect energy, or only position?
+        * Corrects the pT
+        * Shower distribution will look 'tilted'
+        * But maybe the origin correction is what un-tilts? not sure
+        * Suggest to choose one to start (maybe corrected), and check differences
+    * How big should output be?
+        * Suggest to run on grid
+
+### Any other updates?
+
+* Max and Dilia: playing around with DeepSets/PFN
+    * Sanmay: should be similar to 'fully connected' network from his setup
+* Ben: working with graphs and tensorflow, setup similar to Sanmay but in TF. Good to figure out how things go
+    * Using DeepMind graphs package
+
+</p>
+</details>
+
+<details><summary> April 19, 2021 </summary>
+<p>
+
+# Minutes April 19, 2021
+
+### Introduction and round-table
+
+#### Max: jet datasets
+
+* Staged data to disk-- can launch MLTree this week?
+
+#### Jan and Albert:
+
+* C++ and python versions of graph -> image code. Both running! Will compare results. 
+    * C++ faster, python more flexible/slower
+
+</p>
+</details>
+
 <details><summary> April 12, 2021 </summary>
 <p>
 
