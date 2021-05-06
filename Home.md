@@ -34,7 +34,7 @@ user.mswiatlo:user.mswiatlo.361028.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ8W.recon.
 user.mswiatlo:user.mswiatlo.361029.Pythia8EvtGen_A14NNPDF23LO_jetjet_JZ9W.recon.ESD.e3569_e5984_s3170_r10788_v01-45_OutputStream
 ```
 
-These are not on EOS yet (will be soon)
+These are located on EOS at: `/eos/user/m/mswiatlo/images/v01-45/jets`
 
 Sample calo geometry tree extended to include neighbour information.
 `/eos/user/a/angerami/ML4Pions/MLTreeData/CellGeo.neighbours.root`
