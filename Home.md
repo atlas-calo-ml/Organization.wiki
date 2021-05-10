@@ -58,6 +58,40 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> May 10, 2021 </summary>
+<p>
+
+# Minutes May 10, 2021
+
+### Roundtable
+
+* Sanmay, question on jet dataset and strategy
+    * Max: best to remake jets from scratch, then match afterwards
+    * (This is more of a fair comparison)
+    * Should double check the code from Jan on this
+* Max: Russell has been looking at tracking and accessing that data
+* Dilia: looking at EFN
+    * Sanmay may provide TF dataset functionality
+* Christina and Matt
+    * Making progress on taus
+    * Christina would like to get next stage inputs-- needs the NN!
+    * Good reminder: we should remake the NEW datasets in the OLD format-- Christina could then train the new NNs
+* Piyush
+    * Making progress on the GNN tests
+    * Questiosn about cluster moments-- max points out CENTER_MAG, FIRST_ENG_DENS, CENTER_LAMBDA
+        * https://twiki.cern.ch/twiki/bin/viewauth/AtlasComputing/ClusterMoments
+    * Jan will post the data on EOS, Dhanush will copy for Piyush
+
+### Action items
+
+* Max: make OLD format on NEW datasets
+* Jan: post images to EOS
+* Jan: post jet code
+* Everyone: PHYSICS
+
+</p>
+</details>
+
 <details><summary> May 3, 2021 </summary>
 <p>
 
