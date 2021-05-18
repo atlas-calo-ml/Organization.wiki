@@ -70,6 +70,47 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> May 17, 2021 </summary>
+<p>
+
+# Minutes May 17, 2021
+
+### Roundtable
+
+* Max, made the "new samples" with "old datasets"
+    * Will announce shortly
+    * Should be useful for Christina and Nicholas, and validation
+* Dhanush: how best to format the data for athena? 
+    * Some discussion on this
+    * Max to be in touch with ideas on technical implementation
+        * Make an algorithm that converts the clusters into arrays
+        * Then pass that onto ONNX
+    * AOD or ESD? Either is fine as long as AODs have cells
+* Sanmay: made an event display of a dijet event: cool! Cells are beautiful
+    * Should we add information to clusters about the jets?
+        * Ben: this could be useful, but makes the learning less general
+            * Knowing density of nearby clusters could be helpful?
+    * Max: training on this, vs training on single pions, would be really interesting
+        * Ben: could do pileup mitigation if we train on this!
+* Russell: some first studies of tracks in these datasets
+    * Event displays with tracks and cells: great overlaps! (center of cluster and track is agreeing very well)
+    * Problem he's running into: cluster center doesn't align with the /cell locations/ 
+    * Next steps: apply track/cluster matching, and get into a deep set 
+    * Albert: cluster eta/phi followup?
+        * Will double check what's going on, and see if he can reproduce
+    * Sanmay: in general, we can have more than one track pointing to cluster? may need to handle down the line
+* Jan: been using image based classification on the new dataset (converted format) 
+    * A few details to be ironed out-- energy distributions needed to be aligned a little bit; classifier was learning just energy differences?
+    * 20 million clusters-- why so many more?
+        * eta cut would reduce this...
+        * noise cut...
+        * Is that enough?
+    * https://its.cern.ch/jira/browse/ATLMCPROD-9116 is the request
+        * oh dang we did request 10 million lol, so that's a good part of it
+
+</p>
+</details>
+
 <details><summary> May 10, 2021 </summary>
 <p>
 
