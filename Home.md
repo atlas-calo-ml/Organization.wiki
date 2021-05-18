@@ -41,6 +41,18 @@ Sample calo geometry tree extended to include neighbour information.
 
 new branches `cell_geo_next*` and `cell_geo_previous*` for `Phi`, `Eta`, `Samp`, `SubDet` and `SuperCalo`. Values are the index in the cell tree corresponding to the neighbour. e.g. `cell_geo_eta[cell_geo_nextInEta[10]]` is the eta value of cell adjacent to the 10th cell. Following the convention in athena, next and previous correspond to adjacent cells that are farther/nearer from the origin. Thus for eta values that are positive, the eta of the `nextInEta` neighbour will be larger, while for eta values that are negative the `nextInEta` neighbour will be smaller (although larger in absolute value). 
 
+## NEW datasets, OLD Format
+
+These use the 'old format' archived here: https://github.com/atlas-calo-ml/MLTree/tree/v01.1
+
+```
+user.mswiatlo:user.mswiatlo.900147.PG_singleDelta_logE5to2000_flatM1p2to5.recon.ESD.e8312_e7400_s3170_r12383.images_v01.1_OutputStream
+user.mswiatlo:user.mswiatlo.900148.PG_singlerho_logE5to2000_flatM0p5to5.recon.ESD.e8312_e7400_s3170_r12383.images_v01.1_OutputStream
+user.mswiatlo:user.mswiatlo.900246.PG_singlepi0_logE0p2to2000.recon.ESD.e8312_e7400_s3170_r12383.images_v01.1_OutputStream
+user.mswiatlo:user.mswiatlo.900247.PG_singlepion_logE0p2to2000.recon.ESD.e8312_e7400_s3170_r12383.images_v01.1_OutputStream
+```
+
+They're on EOS at `/eos/user/m/mswiatlo/images/v01-1/`
 
 ## OLD Datasets:
 
