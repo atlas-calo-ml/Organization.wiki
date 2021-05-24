@@ -70,6 +70,56 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> May 24, 2021 </summary>
+<p>
+
+# Minutes Mary 24, 2021
+
+### Alex, MDN Energy Regressions
+
+* Use a MDN instead of the DNN-- instead of one value, output several values
+* Previously, was working pretty well but bit worse at low energy
+    * Add 3 Gaussians for final model-- performs nearly identically to DNN now
+* Now also take the predicted resolution from the Gaussian, and can compare to 'real' resolution
+    * They compare extremely well! That's awesome
+* Can create a pull distribution : (predicted - true) / predicted
+    * Indeed looks pretty Gaussian at center, but has long tails, especially on left
+* Max: this is great. Will be useful for PFlow training?
+* Ben: should we make this default? Seems pretty good...
+    * Alex: in practice, converges a bit slower
+* Alex: NB that learninging the StdDev right now, as functionality is a bit limited
+* Max: let's make a PR!
+* Elham: any other functions/loss function?
+    * Maybe show the resolution distribution -- can you predict the non-Gaussian part of the resolution?
+    * (so not just the medians of the distributions, but actually overlay resolution in an energy bin)
+* Limited to 3 Gaussians because of memory limits on google colab?
+
+
+### Roundtable
+
+* Ben: some truth studies with Ming
+* Max: Deep sets first steps working
+    * Making a tf.dataset setup for using the full dataset
+* Jan: the new datasets are performing extremely, extremely well
+    * The "new data old format" performance is marginally better than before
+    * "new data new format" still doing much better-- maybe that's a good thing!
+* Christina: working on training, having some problems with the setup
+    * Some advice on the setup
+    * Try COlab, reduce to 500k events
+    * Worst case, can get access at TRIUMF?
+* Piyush: testing models with GraphNets
+    * Having issues with training-- learns for a little bit and then loss stops changing
+    * Outputs are predicting a very small number
+    * Ben: Ming is able to train using GraphNets, does seem to work, but training is very complicated-- gets better for a while, then stabilizes, then plummets
+        * Seems to be a feature and not a bug-- may be common with graphs?
+        * Sanmay: Optimizers can change this a lot... ADAM is standard, playing with learning rate may help
+            * Max saw this as well with CNNs
+        * Ben: doing standardization, etc.?
+    * Piyush will have an intern working on this too
+
+</p>
+</details>
+
 <details><summary> May 17, 2021 </summary>
 <p>
 
