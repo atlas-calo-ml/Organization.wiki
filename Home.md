@@ -70,6 +70,90 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> June 7, 2021 </summary>
+<p>
+
+# Minutes June 7, 2021
+
+### Russell-- adding tracking info to the regression
+
+* Start with event displays with tracks
+    * Multiple topoclusters in different colors: cool! And track overlays
+* Had to have some workarounds for geometry tree, which can get large or has duplicate entries when hadd'ed
+* Currently working with 'platinum dataset'-- good match, no additional clusters around tracks
+* First regression-- not amazing results yet, but works!
+    * Includes track as special point in the cloud, marked as a flag
+    * Also working on calo-only regression with DeepSets
+    * Will try various settings, loss functions
+* Piyush: what does the 10% energy veto mean?
+    * This is in the context of a cleaning cut in the 'platinum dataset'
+    * Basically suppress additional pion showers, just to start
+        * Will need to include these eventually!
+* Piyush: has a file with single geotree for full detector available
+* Mark: why not match to multiple clusters?
+    * Max: just to start somewhere
+    * Mark: sum of DR of 0.2 around the track works well
+
+### Roundtable
+
+* Jan made the PR with features-- thanks! Will merge
+* Sanmay-- did some attention with graphs progress. Next week will show 
+    * Would like to discuss also whether to flag topoclusters in jets next time
+* Piyush-- also working on the GraphNets. Had issues with training, was due to some issues in loss function; getting close to image performance, but haven't performed too much analysis yet
+
+</p>
+</details>
+
+<details><summary> May 31, 2021 </summary>
+<p>
+
+# Minutes May 31, 2021
+
+### Jan, Updates to "New Data, Old Format"
+
+* Update on image based classifiers
+    * The "new data old format" and "old data" and "new data new format" all seem to be compatible now
+    * "new noisy data" has a little bit better format
+    * Is the noise correlated with energy deposited? 
+        * Max: shouldn't be-- it's just electronics noise
+    * Thoughts on other ways to pick out network stability, etc.
+* Sanmay: did you look at the average images?
+    * Did check individual, they seemed good; will check average
+    * Ben: topoclustering noise suppression makes this funny
+        * Won't capture everything but still nice to check
+    * Feedforward of noise from original image might be a problem?
+        * Could pre-train with original samples without noise?
+        * Ben: probably don't have enough data for something this big?
+* Ben: some additional questions on differences between samples-- does seem weird but consistent that noise helps
+
+### Dilia, First look at PFN
+
+* Introduction to Deep Sets for Particle Flow Networks
+* Use a basic setup for now for latent space network and general function
+    * PFN outperforms EFN; already have 0.98 AUC without much work!
+    * Dropout and L2 regularization can be tried
+    * Some studies of latent space dimension: 150 seems best?
+        * Phi module also stuided, but need bigger steps
+* Ben: Definitely don't worry about EFN, only nice thing is the kernel visualiation
+    * Add global eta and phi as global features to the F network
+    * Could add energy as well?
+* Sanmay: any plan for attention based networks?
+    * Could do, but haven't tried, no initial plan
+    * Could we use other Deep Sets packages?
+        * In principle this doesn't have any particular advantages, just 'nice' interface 
+* Piyush: do you know the maximum number of cells vs the padding length?
+    * We don't know :| Will check
+    * The newest version on GitHub doesn't need zero padding
+
+### Roundtable, Sanmay
+
+* Using jet samples, see non-zero center for the training regression: need to watch out a bit. Low energies could be a problem here somehow
+* 
+
+</p>
+</details>
+
+
 <details><summary> May 24, 2021 </summary>
 <p>
 
