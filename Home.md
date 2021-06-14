@@ -70,6 +70,48 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> June 14, 2021 </summary>
+<p>
+
+# Minutes June 14, 2021
+
+### Announcements: 
+
+* Ben: call from ML forum for next meeting, June 24
+    * Attention and deep sets
+    * One talk or two? Can see how it goes
+
+### Roundtable
+
+* Piyush: GraphNet library for energy calibration studies
+    * One-hot encoding relationships to other cells
+    * next/previous is one big list of one hot variables
+    * Full GN block, 3 of them, concatanate, then indepdenet block
+    * Sanmay: is it fully connected or what?
+        * No, uses the adjacent cells defined in the GeoTree
+    * Predicted/true is looking very good!
+    * Some differences at low energy, can sstill be improved
+    * These models are 10k parameters: very efficient, almost on par with millions of parameters
+    * Previous week just had issue with loss function definition
+    * Sanmay: tried on jet sample? Not yet
+* Max: introducing Kaela to group!
+* Jan: using regression with CNN
+    * Instead of calib_tot, learn the calibration factor
+        * REsolution seems to be much easier to improve using this ratio as the target
+    * Suggestions from Max:
+        * Log plot in x
+        * Study Pi+
+    * Question: why divide by median?
+        * If you have an addititive offset, could make arbitrarily low resolution
+    * Alternative metrics:
+        * Efficiency of a threshold
+        * Resolutions of invariant masses
+    * Sanmay: Standard preprocessing pipeline.  Jan has a pull request and will present slides next week for discussion.
+* Albert: numpy gets converted to akward? -> will followup on slack.
+
+</P>
+</details>
+
 <details><summary> June 7, 2021 </summary>
 <p>
 
