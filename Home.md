@@ -70,6 +70,83 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> July 12, 2021 </summary>
+<p>
+
+### Albert: studying the rho dataset
+
+* Idea is to use this as a sample of 'overlapping' or close by particles
+    * How well does it do at that?
+* Lots of close by particles!
+    * But nearly all the time the clusters are 'pure' and actually separated
+        * At extremely high energy, there is some mixing
+    * Cluster splitting is doing a good job!
+    * But may want to investigate 'close by' clusters-- no mixing, but borders are affected by neighbors
+* Sanmay: did you check how many times the two photons are coming from the neutral pion?
+    * Maximum overlap at *cell level*
+    * look at events where charged pion is right between photons
+    * Max: could run the "per cell truth" information
+* Aaron: could have had two separate photon clusters and this wouldn't show up?
+    * Yes, these visualizations don't display those differences
+    * But we do know these are separate clusters
+* Aaron: given the truth particles, how well is the splitting working?
+    * Very often there were 'baby' clusters at the sides
+* Aaron: 
+    * Are they different clusters, or splitting?
+    * Seems like splitting, but can't be sure
+* Russell: question on the looking up-- done by cluster_hitsTruthIndex
+* Aaron: the cluster_hitsTruthE is a sum per cell. The total energy from the calibHits doesn't sum the cluster level calib hits, that should have been the same. Some slight mismatch here?
+
+### Russell: Ongoing regression with cells + tracks
+
+* Some very impressive initial results-- great resolution at low pT and great response!
+    * But incredibly sensitive to details-- can get much worse reults very easily (and still some issues with those plots-- issues at high energy)
+    * Also seems clear that more epochs can help, and more data: need more!
+    * Continuing literature search on optimization practices here
+* Trainiable aggregation functions could be a neat future extension
+    * Piyush: this is similar to the self-attention networks, quite interesting and connected to Sanmay/Piyush's work
+        * Sanmay may have some code for multi-headed self attention-- a next step after baseline setup from Russell
+
+
+### Sanmay
+
+* Trained on jet samples: trained much longer
+* Needs bigger network too
+* SOme discussion on truth energy-- learning clusterCalibE
+    * Incoming presentation to discuss targets in jet samples
+    * May need to be careful with pileup
+
+</p>
+</details>
+
+<details><summary> July 5, 2021 </summary>
+<p>
+
+# Minutes July 5, 2021
+
+### Announcements
+
+* Thanks to Sanmay and Jan for presentations at ML workshop and ATLAS week
+    * Main questions from Sanmay were on execution time
+    * For Jan, Mario asked baout data validation
+        * Can use minbias, W->tau nu, and normal 'jet level' validation
+
+### Russell, first look at track + calo regression
+
+* First combined regression with track and calorimeter information!
+* Looking nice, but definitely need more stats-- next on the agenda
+* Ben: what's the difference in training samples on one of the early slides?
+    * Tight track+calo matching on the right
+* Max: in terms of resolution comparison:
+    * This is hard-- could do cluster-only from paper, but need to scale x-axis?
+    * Could do PFlow-- need PFlow objects output to ntuple, this is a good idea
+* Sanmay: batch normalization may help the jumpiness on s8
+    * Ben suggests increasing batch size, slower learning rate
+* Ben: what about the target being the ratio of something?
+
+</p>
+</details>
+
 <details><summary> June 14, 2021 </summary>
 <p>
 
