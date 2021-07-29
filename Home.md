@@ -70,6 +70,108 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> July 26, 2021 </summary>
+<p>
+
+# Minutes July 26, 2021
+
+### News
+
+* https://arxiv.org/pdf/2107.10207.pdf
+    * Doesn't reference us, but nice result
+* Max: should add pflow to outputs
+    * Should update to-do list more immediately!
+
+### Albert:
+
+* Looking at images, for events with sharing
+    * Sharing defined by the "r ratio": how much energy is in each cluster, from different kinds of truth particles
+    * Want "medium" values of r
+    * Splitting in this particular event did separate pi+ and pi0, but energy is still dominantly in one
+    * Ratio can still be a good variable for understanding overlaps
+* Ben: color of the markers?
+    * Darkness indicates higher energy
+    * But could also be other clusters overlapping... need to double check
+* Ben: symbols indicate location of truth particles?
+    * Yup
+* Max: which cluster is front/back?
+    * C0 is the "earlier" one
+    * Low r indicates nearly fully hadronic energy-- so tile one is this one
+* Discussion: how to handle these overlapping cases?
+    * Jan: Would it make any sense to train a network to learn this ratio? You could then apply charged/neutral energy regressions accordingly. Or just train a new regression on these overlapping clusters.
+    * Max: looking at nearby clusters? In the back to indicate things?
+    * Aaron: did the charged pion deposit a lot in the front? Or photons shower late?
+        * Max: let's just make the larger per cell dataset, will launch this
+* A new task: classifying these overlapping cases?
+
+### Jan
+
+* Using split_CNN_EMB with 0.978 as classifer, then Jan's regressions binned in energy
+* Jet response measurement!
+    * There's one peaked at 1-- great!
+    * There's one peaked at 0.2-- oooof
+        * Definitely there is something going wrong with these
+* What's going wrong?
+    * The 20 GeV cluster bin has a huge discontinuity
+    * Caused by 'off diagonal' clusters: low Etrue, high Ereco
+        * Not seen in the jet sample-- which has the opposite: high Etrue, low Ereco
+    * Could this be caused by some kind of bug in the calib hits?
+        * will investigate these clusters/events
+    * Or can filter the training set of data for the regression
+* Ben: don't think the bias could cause this-- the binning could be an issue instead
+    * 2D plots are fairly smooth...
+    * Some kind of dataset selection issue? something else?
+
+</p>
+</details>
+
+<details><summary> July 19, 2021 </summary>
+<p>
+
+# Minutes July 19, 2021
+
+### Ben: graphs for at LBNL for classification
+
+* Graphs with KNN5 being used for classification
+* Sanmay: what's the message passing step?
+    * Ben doesn't know offhand-- will follow up
+
+### Pier: graphs at LLNL for regression
+
+* Great set of regression results for pi0 and pi+ using graphs!
+* Very conclusive set of studies
+* Sanmay: event to event comparison of truth vs prediction?
+    * Response plots
+* Max: interesting eta dependence. Doesnt' quite compare to the classificaiton results from Kaela?
+* Aaron: any ideas on what the weird feature is in the 2D plots?
+    * This could be driving the response down in weird ways
+    * Max: isolation? pick out the highest energy cluster per event? 
+    * Ben: pick out n_celsl? could be anomouslly low?
+* Mark: incorporate tracking?
+    * Max: next talk will have results!
+    * Lots of different ways to set this up
+
+### Russell: regression with track + calo
+
+* Lots more data, and the regression starts to work really well
+    * Still erratic loss curve, but seems to be converging
+* Extremely good energy performance!!! both at low and high energy
+* Some discussion with Mark on setup of data 
+* Ben: why does it start at 1 GeV?
+    * Would expect 500 MeV pions to be making it
+    * Should double check what cut is causing this
+* Dhanush: why is it better compared to last weeks?
+    * Better ML: more epochs, higher learning rate, more data
+    * Have taught the network to listen to the calorimetry at high energy!
+* Ben: will be very interesting to also study the less than ideal situations
+
+### Roundtable:
+
+* Kaela looking at Deltas-- very fun
+
+</p>
+</details>
+
 <details><summary> July 12, 2021 </summary>
 <p>
 
