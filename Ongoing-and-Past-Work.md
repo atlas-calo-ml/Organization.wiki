@@ -21,3 +21,6 @@
 | Absolute x/y location of tracks? | ? | | 
 | Dead material and OOC | Piyush and Dewen | | 
 | Baseline classifier and regression | Max, Piyush, Jan | Works! Needs updating to latest samples | 
+| Deep sets/ PFN for regression/classification | Russell, Dilia, Kaela, Max | |
+| Deep sets with tracking information | Russell | |
+| Add PFO to outputs for comparisons | ?? |  | 
