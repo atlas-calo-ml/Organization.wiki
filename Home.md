@@ -70,6 +70,39 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> August 9, 2021 </summary>
+<p>
+
+# Minutes August 9, 2021
+
+### News
+
+* Nothing specific
+
+### Albert:
+
+* Looking at images for olverapping particles, as as well as cluster isolation
+    * Isolation is complementary to the overlap R variable
+    * Interesting information available
+
+### Jan:
+
+* Low response jets have been fixed! Hooray
+    * Was just a bug in the code
+* Would like to make a MR soon with improved functions
+
+### Kaela: Testing the PFlowNetwork on the Delta Dataset
+
+* PFN works well at identifying the hadrons, even for non-pion hadrons
+* Overlapping EM components is more difficult...
+    * Takes quite some selection to find the pure sample of the pi0
+* Sanmay: look at profiles/shower properties?
+    * Did look at this in the start, but not with the latest selections-- can do that now
+    * Would be interesting to help undrestand the consistency of the training on different datasets, etc.
+
+</p>
+</details>
+
 <details><summary> July 26, 2021 </summary>
 <p>
 
