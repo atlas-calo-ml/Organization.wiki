@@ -22,6 +22,11 @@ user.angerami.mc16_13TeV.900247.PG_singlepion_logE0p2to2000.e8312_e7400_s3170_r1
 
 All samples are on EOS at `/eos/user/a/angerami/ML4Pions/MLTreeData`. 
 
+All-cell version of single rho dataset available on EOS at:
+```
+/eos/user/a/akong/ml4pions/singlerho-percell/
+```
+
 Jet samples are also ready!
 
 ```
