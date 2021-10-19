@@ -89,6 +89,33 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> October 18, 2021 </summary>
+<p>
+
+## Roundtable
+
+* Albert-- playing with DM, but hard to train with PFN network
+    * Will iterate with Russell
+* Adam-- having trouble with training, posted on Slack
+    * Will take a look
+* Dewen-- still implementing GNN, report soon
+* Dhanush-- haven't had a lot of time on the "new cluster collection"
+    * Was helping Mark with ONNX in r22
+    * Max reminds that others are interested in the cluster collection-- thanks for this!
+* Mariel and Ming
+    * Mariel getting started, welcome!
+    * Ming exploring features
+    * https://twiki.cern.ch/twiki/bin/viewauth/AtlasComputing/ClusterMoments
+* Piyush: working on simultaneous classification and regression with kNN graphs and structured graphs
+    * Various steps ongoing, optimizing
+* Russell: working on segmentation, but have the weird issues of overlapping classes of energy in each cells
+    * Trying PointNet and GACs
+        * Would be interesting to see what graphs are working best down the line to help with GACs
+* Elham work is ongoing, replicating the energy flow example work and then starting up the MDN additions
+
+</p>
+</details>
+
 <details><summary> August 9, 2021 </summary>
 <p>
 
