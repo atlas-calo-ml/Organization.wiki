@@ -89,6 +89,35 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> October 25, 2021 </summary>
+<p>
+
+# Minutes October 25, 2021
+
+* Announcements: need contributors for central framework development
+    * PFlow outputs, more truth hit per particle info?
+* Round table next
+* Jan: merged in new update with tf.dataset loading examples
+    * Lots of trial and error to get this working
+    * may be useful example for others
+* Piyush: next week can show the "custom dataset generator pickling" which makes things work faster
+    * First time it reads and processes as pickle files, then further times are much faster
+    * First epoch is slow, then everything after is fast
+    * No tf.dataset usage, but works well
+* Next week: slides from various efforts on dataset loading to compare techniques?
+    * Russell has his memory mapped tf.dataset technique as well
+* Adam met with Russell to discuss example coe: great!
+* Russell: feedback on graph structure: any consensus on what is best?
+    * Max: kNN and geometric tree? anything best?
+    * Piyush: tried many options, kNN 9 for example working well
+    * Russell: tried energy in edges? 
+        * Not yet, only euclidean distance
+* Russell: working on pointnet and segmentation for EM vs NonEM
+    * Do still want datasets that have truth info per particle, instead of just EM vs non EM
+
+</p>
+</details>
+
 <details><summary> October 18, 2021 </summary>
 <p>
 
