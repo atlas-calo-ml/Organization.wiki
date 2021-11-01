@@ -89,6 +89,33 @@ The older version used for the publication was the v7 images located in the same
 
 ## Meeting notes:
 
+<details><summary> November 1, 2021 </summary>
+<p>
+
+# Minutes November 1, 2021
+
+* Good technical discussion with contributions from LBNL and LLNL on graph architectures and data formats
+    * Useful to see the code people are using!
+* Also updates from Piyush on various approaches and results with his combined network
+    * The "geometric" graph performs marginally better, hard to tell if things are consistent
+    * Jan: might it be informative to look at differences of performance in eta regions, etc.?
+        * Kaela had looked at this initially with DeepSets
+        * Agreed to look at this
+    * Currently these results are not eta-restricted
+    * Aaron: performance of classification as a function of energy could be useful as well
+    * Max: is the bumpy response distribution expected? Worse than before? What's a better metric?
+        * Piyush: could just be a feature of the data
+        * Jan: studied this in CNN, looked pretty flat-- but that was with a central eta only! 
+            * Could be eta dependent?
+        * But we should figure out if it's:
+            * A feature of the dataset (eta?)
+            * A feature of our loss function
+            * A feature of our metric..
+            * Something else?
+
+</p>
+</details>
+
 <details><summary> October 25, 2021 </summary>
 <p>
 
